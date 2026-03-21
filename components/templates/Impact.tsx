@@ -1,5 +1,5 @@
 import { ResumeContent } from "@/types";
-import { Mail, Phone, MapPin, Linkedin, Globe, Shield, Target, Award, Briefcase } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Shield, Briefcase } from "lucide-react";
 
 export default function Impact({ data }: { data: ResumeContent }) {
     return (
@@ -87,7 +87,7 @@ export default function Impact({ data }: { data: ResumeContent }) {
                             <h2 className="text-[11px] font-black uppercase mb-8 tracking-[0.4em] text-slate-300">Executive Preview</h2>
                             <div className="bg-slate-50 p-10 rounded-3xl border-l-8 border-teal-500">
                                 <p className="text-xl leading-relaxed text-slate-900 font-bold tracking-tight">
-                                    "{data.summary}"
+                                    &ldquo;{data.summary}&rdquo;
                                 </p>
                             </div>
                         </section>

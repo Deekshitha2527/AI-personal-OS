@@ -1,5 +1,5 @@
 import { ResumeContent } from "@/types";
-import { Mail, Phone, MapPin, Linkedin, Globe, Award, BookOpen, Star } from "lucide-react";
+import { Mail, Phone, MapPin, BookOpen, Star } from "lucide-react";
 
 export default function CleanElegant({ data }: { data: ResumeContent }) {
     return (
@@ -88,7 +88,7 @@ export default function CleanElegant({ data }: { data: ResumeContent }) {
                         <section className="relative">
                             <h2 className="text-[10px] font-black uppercase mb-6 tracking-[0.4em] text-slate-400">Professional Mission</h2>
                             <p className="text-lg leading-relaxed text-slate-700 font-medium italic serif">
-                                "{data.summary}"
+                                &ldquo;{data.summary}&rdquo;
                             </p>
                         </section>
                     )}
