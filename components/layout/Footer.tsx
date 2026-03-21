@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Sparkles, Github, Twitter, Linkedin, Mail } from "lucide-react";
 
 export default function Footer() {
+    const pathname = usePathname();
+    const isDashboard = pathname?.startsWith("/dashboard");
+
+    if (isDashboard) return null;
+
     return (
         <footer className="bg-white border-t border-gray-200 pt-16 pb-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

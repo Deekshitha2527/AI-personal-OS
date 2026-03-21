@@ -1,10 +1,12 @@
 "use client";
 
+import { ResumeContent } from "@/types";
 import { useResumeContext } from "../builder/ResumeContext";
 import TemplateRenderer from "../templates/TemplateRenderer";
 
-export default function ResumePreview() {
-    const { data } = useResumeContext();
+export default function ResumePreview({ data: propData }: { data?: ResumeContent }) {
+    const context = useResumeContext();
+    const data = propData || context.data;
 
     if (!data) return null;
 

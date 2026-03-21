@@ -26,7 +26,7 @@ export default function TemplatesPage() {
     });
 
     const handleSelectTemplate = (id: string) => {
-        router.push(`/builder?template=${id}`);
+        router.push(`/dashboard/resume-maker/builder?template=${id}`);
     };
 
     const handlePreviewTemplate = (id: string) => {

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Eye, Check } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 
 interface TemplateCardProps {
@@ -30,10 +31,12 @@ export default function TemplateCard({
         >
             {/* Image Container */}
             <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
-                <img
+                <Image
                     src={image}
                     alt={name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
 
                 {/* Overlay */}

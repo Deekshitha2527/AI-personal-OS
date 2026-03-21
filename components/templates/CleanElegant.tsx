@@ -1,79 +1,124 @@
 import { ResumeContent } from "@/types";
+import { Mail, Phone, MapPin, Linkedin, Globe, Award, BookOpen, Star } from "lucide-react";
 
 export default function CleanElegant({ data }: { data: ResumeContent }) {
     return (
-        <div className="min-h-full bg-[#F2F7FF] font-sans grid md:grid-cols-3 min-h-[1056px]">
-            {/* Sidebar */}
-            <div className="p-10 bg-white md:col-span-1 border-r border-gray-100 flex flex-col items-center text-center">
-                <div className="mb-10 w-full border-b-2 border-gray-100 pb-10">
-                    <h1 className="text-xl font-light text-gray-900 mb-4 tracking-wide uppercase">
+        <div className="min-h-full bg-[#FAF9F6] font-sans grid md:grid-cols-12 min-h-[1100px] text-slate-800 shadow-inner">
+            {/* Sidebar - Left Column (4/12) */}
+            <aside className="md:col-span-4 bg-white p-12 flex flex-col border-r border-slate-100">
+                <div className="mb-14">
+                    <h1 className="text-3xl font-black text-slate-900 mb-6 tracking-tight leading-none uppercase">
                         {data.personalInfo.fullName || "Your Name"}
                     </h1>
-                    <div className="flex flex-col gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
-                        {data.personalInfo.email && <span>{data.personalInfo.email}</span>}
-                        {data.personalInfo.phone && <span>{data.personalInfo.phone}</span>}
-                        {data.personalInfo.location && <span>{data.personalInfo.location}</span>}
+                    <div className="space-y-4">
+                        {data.personalInfo.email && (
+                            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                                <Mail size={12} className="text-slate-900" />
+                                {data.personalInfo.email}
+                            </div>
+                        )}
+                        {data.personalInfo.phone && (
+                            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                                <Phone size={12} className="text-slate-900" />
+                                {data.personalInfo.phone}
+                            </div>
+                        )}
+                        {data.personalInfo.location && (
+                            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+                                <MapPin size={12} className="text-slate-900" />
+                                {data.personalInfo.location}
+                            </div>
+                        )}
                     </div>
                 </div>
 
-                <div className="mt-10 space-y-12 w-full">
+                <div className="space-y-14 flex-1">
+                    {/* Expertise Section */}
                     {data.skills.length > 0 && (
                         <div>
-                            <h2 className="text-[11px] font-black uppercase mb-6 tracking-[0.3em] text-gray-400">Capabilities</h2>
-                            <div className="flex flex-col gap-3">
+                            <h2 className="text-[10px] font-black uppercase mb-8 tracking-[0.4em] text-slate-900 flex items-center gap-3">
+                                <Star size={12} />
+                                Expertise
+                            </h2>
+                            <div className="space-y-4">
                                 {data.skills.map((s) => (
-                                    <div key={s.id} className="text-[10px] font-bold uppercase tracking-widest text-gray-600 border-b border-gray-50 pb-1">
-                                        {s.name}
+                                    <div key={s.id} className="group cursor-default">
+                                        <div className="text-[11px] font-black uppercase tracking-[0.15em] text-slate-600 group-hover:text-slate-900 transition-colors">
+                                            {s.name}
+                                        </div>
+                                        <div className="w-full h-[1px] bg-slate-100 mt-2">
+                                            <div className="w-2/3 h-full bg-slate-900"></div>
+                                        </div>
                                     </div>
                                 ))}
                             </div>
                         </div>
                     )}
 
+                    {/* Education Section */}
                     {data.education.length > 0 && (
                         <div>
-                            <h2 className="text-[11px] font-black uppercase mb-6 tracking-[0.3em] text-gray-400">Background</h2>
+                            <h2 className="text-[10px] font-black uppercase mb-8 tracking-[0.4em] text-slate-900 flex items-center gap-3">
+                                <BookOpen size={12} />
+                                Education
+                            </h2>
                             <div className="space-y-8">
                                 {data.education.map((edu) => (
-                                    <div key={edu.id}>
-                                        <h3 className="font-bold text-gray-900 text-[10px] uppercase mb-1">{edu.institution}</h3>
-                                        <p className="text-gray-400 text-[10px] font-medium tracking-tight uppercase">{edu.degree}</p>
-                                        <p className="text-[9px] text-gray-300 font-black mt-1 uppercase tracking-tighter">{edu.startDate} – {edu.endDate}</p>
+                                    <div key={edu.id} className="relative pl-4 border-l border-slate-100">
+                                        <h3 className="font-black text-slate-900 text-xs uppercase mb-1">{edu.institution}</h3>
+                                        <p className="text-slate-500 text-[10px] font-bold uppercase tracking-wide">{edu.degree}</p>
+                                        <p className="text-[9px] text-slate-400 font-black mt-2 uppercase tracking-widest">{edu.endDate}</p>
                                     </div>
                                 ))}
                             </div>
                         </div>
                     )}
                 </div>
-            </div>
 
-            {/* Main Content */}
-            <div className="md:col-span-2 p-10 bg-[#F2F7FF]">
-                <div className="space-y-10">
+                <div className="mt-auto pt-10 text-[9px] font-black text-slate-300 uppercase tracking-[0.3em]">
+                    Premium Asset
+                </div>
+            </aside>
+
+            {/* Main Content - Right Column (8/12) */}
+            <main className="md:col-span-8 p-16 bg-[#FAF9F6]">
+                <div className="max-w-3xl space-y-16">
+                    {/* Summary Section */}
                     {data.summary && (
-                        <div className="border-l-4 border-gray-200 pl-8 py-2">
-                            <h2 className="text-[11px] font-black uppercase mb-4 tracking-[0.3em] text-gray-400">Mission</h2>
-                            <p className="text-[13px] leading-relaxed text-gray-600 font-medium whitespace-pre-wrap">{data.summary}</p>
-                        </div>
+                        <section className="relative">
+                            <h2 className="text-[10px] font-black uppercase mb-6 tracking-[0.4em] text-slate-400">Professional Mission</h2>
+                            <p className="text-lg leading-relaxed text-slate-700 font-medium italic serif">
+                                "{data.summary}"
+                            </p>
+                        </section>
                     )}
 
+                    {/* Experience Section */}
                     {data.experience.length > 0 && (
-                        <div className="space-y-8">
-                            <h2 className="text-[11px] font-black uppercase mb-4 tracking-[0.3em] text-gray-400">Timeline</h2>
-                            <div className="space-y-12">
+                        <section>
+                            <h2 className="text-[10px] font-black uppercase mb-10 tracking-[0.4em] text-slate-400">Career Timeline</h2>
+                            <div className="space-y-16">
                                 {data.experience.map((exp) => (
-                                    <div key={exp.id} className="relative">
-                                        <div className="flex flex-col mb-4">
-                                            <h3 className="font-light text-gray-900 text-2xl tracking-wide uppercase mb-1">{exp.position}</h3>
-                                            <div className="flex justify-between items-center text-[11px] font-bold text-blue-400 uppercase tracking-widest">
+                                    <div key={exp.id} className="relative group">
+                                        <div className="flex flex-col mb-6">
+                                            <div className="flex justify-between items-baseline mb-2">
+                                                <h3 className="font-black text-slate-900 text-3xl tracking-tight leading-none group-hover:text-blue-600 transition-colors">
+                                                    {exp.position}
+                                                </h3>
+                                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em]">
+                                                    {exp.startDate} – {exp.endDate}
+                                                </span>
+                                            </div>
+                                            <div className="flex items-center gap-4 text-xs font-black text-slate-900 uppercase tracking-widest">
                                                 <span>{exp.company}</span>
-                                                <span className="text-gray-300">{exp.startDate} – {exp.endDate}</span>
+                                                <div className="w-1.5 h-1.5 rounded-full bg-slate-200"></div>
+                                                <span className="text-slate-400 italic">{exp.location}</span>
                                             </div>
                                         </div>
                                         {exp.description && (
-                                            <div className="text-[13px] text-gray-500 leading-relaxed font-medium">
+                                            <div className="space-y-3 pl-2 border-l-2 border-slate-100 group-hover:border-blue-100 transition-all">
                                                 {exp.description.split('\n').filter(l => l.trim()).map((line, i) => (
-                                                    <p key={i} className="mb-2">
+                                                    <p key={i} className="text-[14px] text-slate-600 leading-relaxed font-medium">
                                                         {line.replace(/^[•\-\*]\s*/, '')}
                                                     </p>
                                                 ))}
@@ -82,10 +127,10 @@ export default function CleanElegant({ data }: { data: ResumeContent }) {
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </section>
                     )}
                 </div>
-            </div>
+            </main>
         </div>
     );
 }

@@ -24,7 +24,7 @@ export default function TechSpecialist({ data }: { data: ResumeContent }) {
             <div className="space-y-10">
                 {data.summary && (
                     <div>
-                        <div className="text-blue-500 mb-2">/** Summary */</div>
+                        <div className="text-blue-500 mb-2">{"/*"}* Summary *{"*/"}</div>
                         <p className="text-sm leading-relaxed text-slate-400 border-l-2 border-slate-800 pl-6">
                             {data.summary}
                         </p>
@@ -69,7 +69,7 @@ export default function TechSpecialist({ data }: { data: ResumeContent }) {
                                 </div>
                             ))}
                         </div>
-                        <div className="text-blue-500 mt-2">{"}"}</div>
+                        <div className="text-blue-500 mt-2">{"/*"}* End Experience *{"*/"}</div>
                     </div>
                 )}
 

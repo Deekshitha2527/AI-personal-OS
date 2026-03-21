@@ -1,55 +1,87 @@
 import { ResumeContent } from "@/types";
+import { Mail, Phone, MapPin, Linkedin, Globe } from "lucide-react";
 
 export default function ModernBasic({ data }: { data: ResumeContent }) {
     return (
-        <div className="p-10 min-h-full bg-white font-sans flex flex-col items-center">
-            <div className="w-full mb-12 text-center">
-                <h1 className="text-4xl font-bold text-blue-600 mb-2">
+        <div className="p-16 min-h-full bg-white font-sans text-gray-900">
+            {/* Header section with refined branding */}
+            <div className="w-full mb-16 border-b-2 border-slate-900 pb-10">
+                <h1 className="text-5xl font-black text-slate-900 mb-4 tracking-tighter uppercase">
                     {data.personalInfo.fullName || "Your Name"}
                 </h1>
-                <div className="flex justify-center flex-wrap gap-4 text-sm text-gray-500">
-                    {data.personalInfo.email && <span>{data.personalInfo.email}</span>}
-                    {(data.personalInfo.email && data.personalInfo.phone) && <span className="text-gray-300">|</span>}
-                    {data.personalInfo.phone && <span>{data.personalInfo.phone}</span>}
-                    {(data.personalInfo.phone && data.personalInfo.location) && <span className="text-gray-300">|</span>}
-                    {data.personalInfo.location && <span>{data.personalInfo.location}</span>}
+                <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-widest text-slate-500">
+                    {data.personalInfo.email && (
+                        <span className="flex items-center gap-2">
+                            <Mail size={12} className="text-blue-600" />
+                            {data.personalInfo.email}
+                        </span>
+                    )}
+                    {data.personalInfo.phone && (
+                        <span className="flex items-center gap-2">
+                            <Phone size={12} className="text-blue-600" />
+                            {data.personalInfo.phone}
+                        </span>
+                    )}
+                    {data.personalInfo.location && (
+                        <span className="flex items-center gap-2">
+                            <MapPin size={12} className="text-blue-600" />
+                            {data.personalInfo.location}
+                        </span>
+                    )}
+                    {data.personalInfo.linkedin && (
+                        <span className="flex items-center gap-2">
+                            <Linkedin size={12} className="text-blue-600" />
+                            {data.personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, '')}
+                        </span>
+                    )}
+                    {data.personalInfo.website && (
+                        <span className="flex items-center gap-2">
+                            <Globe size={12} className="text-blue-600" />
+                            {data.personalInfo.website.replace(/^https?:\/\/(www\.)?/, '')}
+                        </span>
+                    )}
                 </div>
             </div>
 
-            <div className="w-full text-left space-y-10">
+            <div className="w-full space-y-12">
+                {/* Summary Section */}
                 {data.summary && (
-                    <div>
-                        <h2 className="text-xs font-black uppercase mb-4 tracking-[0.2em] text-gray-400 border-b border-gray-100 pb-2">
-                            Professional Summary
+                    <section>
+                        <h2 className="text-sm font-black text-slate-900 uppercase tracking-[0.3em] mb-6 flex items-center gap-4">
+                            Objective
+                            <div className="h-[1px] flex-1 bg-slate-100"></div>
                         </h2>
-                        <p className="text-[14px] leading-relaxed text-gray-800 whitespace-pre-wrap">
+                        <p className="text-[15px] leading-relaxed text-slate-700 font-medium">
                             {data.summary}
                         </p>
-                    </div>
+                    </section>
                 )}
 
+                {/* Experience Section */}
                 {data.experience.length > 0 && (
-                    <div>
-                        <h2 className="text-xs font-black uppercase mb-6 tracking-[0.2em] text-gray-400 border-b border-gray-100 pb-2">
+                    <section>
+                        <h2 className="text-sm font-black text-slate-900 uppercase tracking-[0.3em] mb-8 flex items-center gap-4">
                             Experience
+                            <div className="h-[1px] flex-1 bg-slate-100"></div>
                         </h2>
-                        <div className="space-y-8">
+                        <div className="space-y-10">
                             {data.experience.map((exp) => (
-                                <div key={exp.id}>
-                                    <div className="flex flex-col md:flex-row md:justify-between items-baseline mb-2">
-                                        <h3 className="font-bold text-gray-900 text-lg">{exp.position}</h3>
-                                        <span className="text-sm font-semibold text-blue-600">
-                                            {exp.startDate} – {exp.endDate}
+                                <div key={exp.id} className="group">
+                                    <div className="flex justify-between items-baseline mb-2">
+                                        <h3 className="text-xl font-black text-slate-900">{exp.position}</h3>
+                                        <span className="text-xs font-black text-blue-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">
+                                            {exp.startDate} — {exp.endDate}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between items-baseline mb-3">
-                                        <span className="text-gray-700 font-medium italic">{exp.company}</span>
-                                        <span className="text-xs text-gray-400 font-bold uppercase tracking-widest">{exp.location}</span>
+                                    <div className="flex justify-between items-baseline mb-4">
+                                        <span className="text-slate-500 font-bold uppercase tracking-wider text-sm">{exp.company}</span>
+                                        <span className="text-xs text-slate-400 font-bold italic">{exp.location}</span>
                                     </div>
                                     {exp.description && (
-                                        <ul className="list-disc list-outside pl-5 space-y-2">
+                                        <ul className="space-y-3">
                                             {exp.description.split('\n').filter(l => l.trim()).map((line, i) => (
-                                                <li key={i} className="text-[14px] text-gray-700 leading-snug">
+                                                <li key={i} className="text-[14px] text-slate-700 leading-relaxed flex gap-3">
+                                                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0"></span>
                                                     {line.replace(/^[•\-\*]\s*/, '')}
                                                 </li>
                                             ))}
@@ -58,43 +90,51 @@ export default function ModernBasic({ data }: { data: ResumeContent }) {
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </section>
                 )}
 
-                <div className="grid grid-cols-1 gap-10">
-                    {data.education.length > 0 && (
-                        <div>
-                            <h2 className="text-xs font-black uppercase mb-4 tracking-[0.2em] text-gray-400 border-b border-gray-100 pb-2">
-                                Education
-                            </h2>
-                            <div className="space-y-4">
-                                {data.education.map((edu) => (
-                                    <div key={edu.id} className="flex justify-between items-baseline">
-                                        <div>
-                                            <h3 className="font-bold text-gray-900 text-sm">{edu.institution}</h3>
-                                            <p className="text-gray-600 text-xs">{edu.degree} in {edu.fieldOfStudy}</p>
+                <div className="grid grid-cols-12 gap-12">
+                    {/* Education Section */}
+                    <div className="col-span-12 md:col-span-7">
+                        {data.education.length > 0 && (
+                            <section>
+                                <h2 className="text-sm font-black text-slate-900 uppercase tracking-[0.3em] mb-6 flex items-center gap-4">
+                                    Education
+                                    <div className="h-[1px] flex-1 bg-slate-100"></div>
+                                </h2>
+                                <div className="space-y-6">
+                                    {data.education.map((edu) => (
+                                        <div key={edu.id}>
+                                            <div className="flex justify-between mb-1">
+                                                <h3 className="font-black text-slate-900 text-base">{edu.institution}</h3>
+                                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{edu.endDate}</span>
+                                            </div>
+                                            <p className="text-slate-600 text-sm font-medium">{edu.degree} in {edu.fieldOfStudy}</p>
                                         </div>
-                                        <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">{edu.startDate} – {edu.endDate}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+                    </div>
 
-                    {data.skills.length > 0 && (
-                        <div>
-                            <h2 className="text-xs font-black uppercase mb-4 tracking-[0.2em] text-gray-400 border-b border-gray-100 pb-2">
-                                Expertise
-                            </h2>
-                            <div className="flex flex-wrap gap-2 pt-2">
-                                {data.skills.map((s) => (
-                                    <span key={s.id} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-md text-xs font-bold uppercase tracking-widest border border-blue-100">
-                                        {s.name}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                    {/* Skills Section */}
+                    <div className="col-span-12 md:col-span-5">
+                        {data.skills.length > 0 && (
+                            <section>
+                                <h2 className="text-sm font-black text-slate-900 uppercase tracking-[0.3em] mb-6 flex items-center gap-4">
+                                    Expertise
+                                    <div className="h-[1px] flex-1 bg-slate-100"></div>
+                                </h2>
+                                <div className="flex flex-wrap gap-2">
+                                    {data.skills.map((s) => (
+                                        <span key={s.id} className="px-3 py-1.5 bg-slate-900 text-white rounded-md text-[10px] font-black uppercase tracking-[0.15em]">
+                                            {s.name}
+                                        </span>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

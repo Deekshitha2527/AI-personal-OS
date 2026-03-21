@@ -4,7 +4,7 @@ import { Resume } from '@/types';
 import { Button } from './ui/Button';
 import { Download, RotateCcw } from 'lucide-react';
 import Link from 'next/link';
-import ResumePreview from './preview/ResumePreview';
+import TemplateRenderer from './templates/TemplateRenderer';
 
 export default function ResumeDisplay({ resume }: { resume: Resume }) {
   const handlePrint = () => {
@@ -35,7 +35,10 @@ export default function ResumeDisplay({ resume }: { resume: Resume }) {
       </div>
 
       <div className="resume-container no-shadow print:shadow-none mx-auto max-w-[800px]">
-        <ResumePreview content={resume.content} />
+        <TemplateRenderer
+          templateId={resume.content.templateId || 'modern-basic'}
+          data={resume.content}
+        />
       </div>
 
     </div>

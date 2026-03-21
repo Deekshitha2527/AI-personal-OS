@@ -5,6 +5,7 @@ import { ResumeContent, PersonalInfo, Experience, Education, Skill, Project } fr
 
 interface ResumeContextType {
     data: ResumeContent;
+    setData: (data: ResumeContent) => void;
     setTemplateId: (id: string) => void;
     updatePersonalInfo: (data: Partial<PersonalInfo>) => void;
     updateSummary: (summary: string) => void;
@@ -130,6 +131,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
         <ResumeContext.Provider
             value={{
                 data,
+                setData,
                 setTemplateId,
                 updatePersonalInfo,
                 updateSummary,

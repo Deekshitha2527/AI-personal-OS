@@ -18,7 +18,20 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} min-h-screen bg-white flex flex-col pt-16`}>
+      <head>
+        <script dangerouslySetInnerHTML={{
+          __html: `
+            try {
+              if (localStorage.theme === 'dark') {
+                document.documentElement.classList.add('dark');
+              } else {
+                document.documentElement.classList.remove('dark');
+              }
+            } catch (_) {}
+          `
+        }} />
+      </head>
+      <body className={`${inter.className} min-h-screen bg-white dark:bg-gray-950 flex flex-col pt-16`}>
         <Navbar />
         <main className="flex-1">
           {children}

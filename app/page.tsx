@@ -1,109 +1,130 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowRight, Sparkles, FileText, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Sparkles, FileText, ShieldCheck, Zap, X } from 'lucide-react';
 import { FadeIn, SlideIn } from '@/components/ui/Animations';
 import { Button } from '@/components/ui/Button';
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-white">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-32 overflow-hidden">
-        {/* Background decorative elements */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none overflow-hidden">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-100 rounded-full blur-[120px] opacity-50 animate-pulse"></div>
-          <div className="absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] bg-purple-100 rounded-full blur-[100px] opacity-40"></div>
-        </div>
+      <section className="relative min-h-[80vh] flex items-center justify-center pt-20 border-b border-gray-50">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+          <div className="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 border border-blue-100 mb-8">
+            Your Professional Career Assistant
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-10">
-          <FadeIn>
-            <div className="inline-flex items-center rounded-full px-4 py-1.5 text-sm font-bold text-blue-600 bg-blue-50 border border-blue-100 mb-8 shadow-sm">
-              <Sparkles className="w-4 h-4 mr-2" />
-              Revolutionizing Careers with AI
-            </div>
-          </FadeIn>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-gray-900 mb-8 leading-tight">
+            Build Professional <br />
+            <span className="text-blue-600">
+              Resumes in Seconds
+            </span>
+          </h1>
 
-          <SlideIn direction="up" delay={0.1}>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-gray-900 mb-8 leading-[1.1]">
-              Land Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Dream Job</span> <br className="hidden md:block" /> with AI Precision
-            </h1>
-          </SlideIn>
+          <p className="max-w-2xl mx-auto text-lg md:text-xl text-gray-500 font-medium mb-12">
+            Create professional resumes, manage your notes, search for jobs, and summarize videos all in one simple dashboard.
+          </p>
 
-          <FadeIn delay={0.2}>
-            <p className="mt-8 text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-medium">
-              Join 50,000+ professionals using the world&apos;s most advanced AI Resume Builder. Optimized for ATS, designed for recruiters, and built for results.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.3}>
-            <div className="mt-12 flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Link href="/builder">
-                <Button size="lg" className="h-16 px-10 text-lg font-bold shadow-2xl shadow-blue-500/40 rounded-2xl group overflow-hidden relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-indigo-600 group-hover:opacity-90 transition-opacity"></div>
-                  <span className="relative flex items-center text-white">
-                    Start Building Free
-                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </Button>
-              </Link>
-            </div>
-          </FadeIn>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link href="/dashboard/resume-builder">
+              <Button className="h-14 px-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg shadow-lg shadow-blue-500/10 transition-all flex items-center justify-center gap-2">
+                Create My Resume
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
+            <Link href="#features">
+              <Button variant="outline" className="h-14 px-10 rounded-xl border-gray-200 font-bold text-lg hover:bg-gray-50 transition-all">
+                Learn More
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Feature Section */}
-      <section className="py-32 bg-gray-50 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Features Grid */}
+      <section id="features" className="py-32 bg-gray-50/30">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6">Smarter Resumes, Faster</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto font-medium">Focused on results. Powered by advanced AI intelligence.</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 tracking-tight">Everything you need to <span className="text-blue-600">succeed</span></h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
                 icon: Zap,
-                title: "AI Writing Assistant",
-                desc: "Our AI transforms your basic notes into professional, high-impact career achievements instantly.",
+                title: "AI Writing Help",
+                desc: "Our AI assistant helps you craft perfect descriptions for your experience and skills.",
                 color: "blue"
               },
               {
                 icon: ShieldCheck,
-                title: "Recruiter Ready",
-                desc: "Every resume is structured to be perfectly readable by both ATS systems and human recruiters.",
+                title: "ATS Ready",
+                desc: "All templates are optimized to pass through Applicant Tracking Systems with ease.",
                 color: "indigo"
               },
               {
                 icon: FileText,
-                title: "Visual Real-time Preview",
-                desc: "See your resume update instantly as you type with our split-screen live preview mode.",
+                title: "Clean Templates",
+                desc: "Choose from a variety of professional templates designed for any industry.",
                 color: "purple"
               }
             ].map((f, i) => (
-              <SlideIn key={i} direction="up" delay={0.1 * i}>
-                <div className="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:shadow-xl transition-all h-full group">
-                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-8 bg-${f.color}-50 text-${f.color}-600 group-hover:scale-110 transition-transform`}>
-                    <f.icon className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-900">{f.title}</h3>
-                  <p className="text-gray-500 leading-relaxed font-medium">{f.desc}</p>
+              <div key={i} className="bg-white p-10 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 h-full">
+                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-${f.color}-50 text-${f.color}-600`}>
+                  <f.icon className="w-7 h-7" />
                 </div>
-              </SlideIn>
+                <h3 className="text-2xl font-bold mb-4 text-gray-900">{f.title}</h3>
+                <p className="text-gray-500 text-base leading-relaxed">{f.desc}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Final */}
-      <section className="py-32 bg-gray-900 relative overflow-hidden">
-        <div className="absolute inset-0 bg-blue-600 opacity-10 blur-3xl rounded-full scale-150 transform -translate-y-1/2 translate-x-1/2"></div>
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-8">Ready to update your career?</h2>
-          <p className="text-gray-400 text-xl mb-12 font-medium">It takes less than 10 minutes to create a world-class resume with our AI.</p>
-          <Link href="/builder">
-            <Button size="lg" className="h-16 px-12 text-xl font-bold bg-white text-gray-900 hover:bg-gray-100 rounded-2xl shadow-2xl shadow-white/10">
-              Build My Resume Now
+      {/* Testimonials */}
+      <section id="testimonials" className="py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 tracking-tight mb-20">Loved by Professionals</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            {[
+              {
+                name: "Sarah Chen",
+                role: "Software Engineer",
+                content: "This builder is amazing. It made the entire process so much easier and I love the final result."
+              },
+              {
+                name: "Marcus Thorne",
+                role: "Product Manager",
+                content: "Simple, clean, and effective. The AI suggestions were actually helpful and not just filler."
+              },
+              {
+                name: "Elena Rodriguez",
+                role: "Design Lead",
+                content: "I'm usually very picky about layouts, but these templates are really well-structured and professional."
+              }
+            ].map((t, i) => (
+              <div key={i} className="bg-gray-50 p-8 rounded-2xl border border-gray-100 flex flex-col h-full">
+                <p className="text-gray-600 text-base leading-relaxed mb-6 flex-1">
+                  &ldquo;{t.content}&rdquo;
+                </p>
+                <div>
+                  <h4 className="font-bold text-gray-900">{t.name}</h4>
+                  <p className="text-xs text-gray-400 font-bold uppercase">{t.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-32 bg-gray-900 text-center">
+        <div className="max-w-4xl mx-auto px-6">
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-10 tracking-tight italic">Ready to build your future?</h2>
+          <Link href="/dashboard/resume-maker/builder">
+            <Button className="h-16 px-12 rounded-xl bg-white text-gray-900 hover:bg-gray-100 font-bold text-lg shadow-xl shadow-white/5 transition-all">
+              Build Your Resume Now
             </Button>
           </Link>
         </div>

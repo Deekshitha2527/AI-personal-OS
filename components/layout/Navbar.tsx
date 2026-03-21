@@ -13,6 +13,9 @@ export default function Navbar() {
 
     // Determine if we should show a transparent or solid navbar
     const isHome = pathname === "/"
+    const isDashboard = pathname?.startsWith("/dashboard")
+
+    if (isDashboard) return null;
 
     return (
         <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isHome ? 'bg-white/80 backdrop-blur-md border-b border-gray-200' : 'bg-white border-b border-gray-200'}`}>
