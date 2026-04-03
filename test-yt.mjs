@@ -1,5 +1,11 @@
 import { YoutubeTranscript } from 'youtube-transcript';
 
-YoutubeTranscript.fetchTranscript('https://youtu.be/_OOLTxA4NwE')
-    .then(console.log)
-    .catch(console.error);
+(async () => {
+    try {
+        const transcript = await YoutubeTranscript.fetchTranscript('aqz-KE-bpKQ');
+        console.log("Success! Items: ", transcript.length);
+    } catch (e) {
+        console.error("ERROR CAUGHT:");
+        console.error(e.message);
+    }
+})();

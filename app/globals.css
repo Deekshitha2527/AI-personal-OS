@@ -70,59 +70,24 @@
   }
 }
 
-/* Custom styles for resume printing */
-@media print {
-  @page {
-    margin: 0;
-    size: auto;
-  }
-
-  body {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    background-color: white !important;
-    padding: 0 !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  .resume-container {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  main {
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: 100% !important;
-  }
+/* Custom scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.resume-content h1 {
-  font-size: 2rem;
-  font-weight: 800;
-  border-bottom: 2px solid #e5e7eb;
-  margin-bottom: 1rem;
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
 }
 
-.resume-content h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #2563eb;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid #e5e7eb;
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors;
 }
 
-.resume-content h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-top: 1rem;
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.01); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

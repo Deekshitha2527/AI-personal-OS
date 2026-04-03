@@ -1,6 +1,6 @@
 async function test() {
     try {
-        const videoId = '_OOLTxA4NwE';
+        const videoId = 'aqz-KE-bpKQ';
         console.log("Fetching fallback for", videoId);
         const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`);
         const html = await res.text();
@@ -16,7 +16,7 @@ async function test() {
         const combined = textChunks.map(t => t.replace(/<[^>]+>/g, '')).join(' ');
         console.log("Success! Extracted characters:", combined.length);
         console.log("Sample:", combined.substring(0, 100));
-    } catch(e) {
+    } catch (e) {
         console.error("Fallback failed:", e.message);
     }
 }

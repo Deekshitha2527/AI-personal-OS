@@ -1,67 +1,47 @@
-export interface PersonalInfo {
-  fullName: string;
+export interface User {
+  id: string;
   email: string;
-  phone: string;
-  location: string;
-  website?: string;
-  linkedin?: string;
-  github?: string;
+  full_name?: string;
+  avatar_url?: string;
 }
 
-export interface Experience {
-  id: string;
-  company: string;
-  position: string;
-  startDate: string;
-  endDate: string;
-  current: boolean;
-  location?: string;
-  description: string; // Raw input
-  enhancedDescription?: string; // AI generated
-}
-
-export interface Education {
-  id: string;
-  institution: string;
-  degree: string;
-  fieldOfStudy: string;
-  startDate: string;
-  endDate: string;
-  current: boolean;
-  gpa?: string;
-}
-
-export interface Skill {
-  id: string;
-  name: string;
-  level?: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
-}
-
-export interface Project {
-  id: string;
-  name: string;
-  description: string;
-  url?: string;
-  technologies: string[];
-}
-
-export interface ResumeContent {
-  templateId?: string;
-  personalInfo: PersonalInfo;
-  summary: string;
-  experience: Experience[];
-  education: Education[];
-  skills: Skill[];
-  projects: Project[];
-}
-
-export interface Resume {
+export interface Note {
   id: string;
   user_id: string;
   title: string;
-  target_job_description?: string;
-  strength_score?: number;
-  content: ResumeContent;
+  content: string;
+  tags: string[];
+  category?: string;
   created_at: string;
   updated_at: string;
+}
+
+export interface YouTubeSummary {
+  id: string;
+  user_id: string;
+  video_id: string;
+  video_url: string;
+  title: string;
+  summary: string;
+  key_points: string[];
+  insights: string[];
+  transcript?: string;
+  created_at: string;
+}
+
+export interface Job {
+  id: string;
+  user_id?: string;
+  title: string;
+  company: string;
+  location: string;
+  description: string;
+  salary_range?: string;
+  link: string;
+  source: string;
+  logo?: string;
+  relevance_score?: number;
+  tags?: string[];
+  posted_at?: string;
+  is_saved?: boolean;
 }
